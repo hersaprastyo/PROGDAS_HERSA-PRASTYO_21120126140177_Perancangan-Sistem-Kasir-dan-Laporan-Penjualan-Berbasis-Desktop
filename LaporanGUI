@@ -2,7 +2,10 @@ package org.example;
 
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
@@ -10,46 +13,51 @@ public class LaporanGUI {
 
     public void tampil(Stage stage) {
 
-        Laporan laporan =
-                new LaporanHarian();
-
         Label judul =
-                new Label(
-                        laporan.getJudul());
+                new Label("LAPORAN PENJUALAN");
 
         Label lblLaporan =
-                new Label(
-                        "Daftar Transaksi");
+                new Label("Daftar Transaksi");
 
         ListView<String> daftar =
                 new ListView<>();
 
         daftar.setItems(
-                TransaksiGUI.daftarTransaksi);
+                TransaksiGUI.daftarTransaksi
+        );
 
         Label total =
                 new Label(
                         "Total Pendapatan : Rp "
-                                + TransaksiGUI.totalPendapatan);
+                                + TransaksiGUI.totalPendapatan
+                );
 
         Label jumlah =
                 new Label(
                         "Jumlah Transaksi : "
-                                + TransaksiGUI.daftarTransaksi.size());
+                                + TransaksiGUI.daftarTransaksi.size()
+                );
 
         Label lblRiwayat =
                 new Label(
-                        "Riwayat Transaksi (Stack)");
+                        "Riwayat Transaksi (Stack)"
+                );
 
         ListView<String> riwayat =
                 new ListView<>();
 
         riwayat.getItems().setAll(
-                StackRiwayat.riwayat);
+                StackRiwayat.riwayat
+        );
 
         Button btnUndo =
-                new Button(
-                        "Undo Transaksi");
+                new Button("Undo Transaksi");
+
+        Button btnRefresh =
+                new Button("Refresh");
+
+        Button btnKembali =
+                new Button("Kembali");
 
         btnUndo.setOnAction(e -> {
 
@@ -59,48 +67,52 @@ public class LaporanGUI {
                         StackRiwayat.riwayat.pop();
 
                 TransaksiGUI.daftarTransaksi.remove(
-                        transaksi);
+                        transaksi
+                );
 
                 riwayat.getItems().setAll(
-                        StackRiwayat.riwayat);
+                        StackRiwayat.riwayat
+                );
 
-                daftar.setItems(
-                        TransaksiGUI.daftarTransaksi);
+                total.setText(
+                        "Total Pendapatan : Rp "
+                                + TransaksiGUI.totalPendapatan
+                );
 
                 jumlah.setText(
                         "Jumlah Transaksi : "
-                                + TransaksiGUI.daftarTransaksi.size());
+                                + TransaksiGUI.daftarTransaksi.size()
+                );
 
                 Alert alert =
                         new Alert(
-                                Alert.AlertType.INFORMATION);
+                                Alert.AlertType.INFORMATION
+                        );
 
                 alert.setContentText(
-                        "Transaksi terakhir berhasil dibatalkan");
+                        "Transaksi terakhir berhasil dibatalkan"
+                );
 
                 alert.show();
             }
         });
 
-        Button btnRefresh =
-                new Button("Refresh");
-
         btnRefresh.setOnAction(e -> {
 
             total.setText(
                     "Total Pendapatan : Rp "
-                            + TransaksiGUI.totalPendapatan);
+                            + TransaksiGUI.totalPendapatan
+            );
 
             jumlah.setText(
                     "Jumlah Transaksi : "
-                            + TransaksiGUI.daftarTransaksi.size());
+                            + TransaksiGUI.daftarTransaksi.size()
+            );
 
             riwayat.getItems().setAll(
-                    StackRiwayat.riwayat);
+                    StackRiwayat.riwayat
+            );
         });
-
-        Button btnKembali =
-                new Button("Kembali");
 
         btnKembali.setOnAction(e -> {
 
@@ -109,7 +121,8 @@ public class LaporanGUI {
 
             dashboard.tampil(
                     stage,
-                    "Admin");
+                    "Admin"
+            );
         });
 
         VBox root =
@@ -128,13 +141,15 @@ public class LaporanGUI {
                 );
 
         root.setPadding(
-                new Insets(15));
+                new Insets(15)
+        );
 
         Scene scene =
                 new Scene(
                         root,
                         700,
-                        650);
+                        650
+                );
 
         stage.setScene(scene);
         stage.show();
