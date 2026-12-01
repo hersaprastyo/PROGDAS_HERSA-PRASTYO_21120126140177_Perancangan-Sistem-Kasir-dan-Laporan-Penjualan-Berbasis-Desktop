@@ -1,0 +1,10 @@
+package org.example;
+
+public class LaporanHarian extends Laporan {
+
+    @Override
+    public String getJudul() {
+        return "Laporan Penjualan Harian";
+    }
+
+}
