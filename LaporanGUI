@@ -1,0 +1,142 @@
+package org.example;
+
+import javafx.geometry.Insets;
+import javafx.scene.Scene;
+import javafx.scene.control.*;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+public class LaporanGUI {
+
+    public void tampil(Stage stage) {
+
+        Laporan laporan =
+                new LaporanHarian();
+
+        Label judul =
+                new Label(
+                        laporan.getJudul());
+
+        Label lblLaporan =
+                new Label(
+                        "Daftar Transaksi");
+
+        ListView<String> daftar =
+                new ListView<>();
+
+        daftar.setItems(
+                TransaksiGUI.daftarTransaksi);
+
+        Label total =
+                new Label(
+                        "Total Pendapatan : Rp "
+                                + TransaksiGUI.totalPendapatan);
+
+        Label jumlah =
+                new Label(
+                        "Jumlah Transaksi : "
+                                + TransaksiGUI.daftarTransaksi.size());
+
+        Label lblRiwayat =
+                new Label(
+                        "Riwayat Transaksi (Stack)");
+
+        ListView<String> riwayat =
+                new ListView<>();
+
+        riwayat.getItems().setAll(
+                StackRiwayat.riwayat);
+
+        Button btnUndo =
+                new Button(
+                        "Undo Transaksi");
+
+        btnUndo.setOnAction(e -> {
+
+            if (!StackRiwayat.riwayat.isEmpty()) {
+
+                String transaksi =
+                        StackRiwayat.riwayat.pop();
+
+                TransaksiGUI.daftarTransaksi.remove(
+                        transaksi);
+
+                riwayat.getItems().setAll(
+                        StackRiwayat.riwayat);
+
+                daftar.setItems(
+                        TransaksiGUI.daftarTransaksi);
+
+                jumlah.setText(
+                        "Jumlah Transaksi : "
+                                + TransaksiGUI.daftarTransaksi.size());
+
+                Alert alert =
+                        new Alert(
+                                Alert.AlertType.INFORMATION);
+
+                alert.setContentText(
+                        "Transaksi terakhir berhasil dibatalkan");
+
+                alert.show();
+            }
+        });
+
+        Button btnRefresh =
+                new Button("Refresh");
+
+        btnRefresh.setOnAction(e -> {
+
+            total.setText(
+                    "Total Pendapatan : Rp "
+                            + TransaksiGUI.totalPendapatan);
+
+            jumlah.setText(
+                    "Jumlah Transaksi : "
+                            + TransaksiGUI.daftarTransaksi.size());
+
+            riwayat.getItems().setAll(
+                    StackRiwayat.riwayat);
+        });
+
+        Button btnKembali =
+                new Button("Kembali");
+
+        btnKembali.setOnAction(e -> {
+
+            DashboardGUI dashboard =
+                    new DashboardGUI();
+
+            dashboard.tampil(
+                    stage,
+                    "Admin");
+        });
+
+        VBox root =
+                new VBox(
+                        10,
+                        judul,
+                        lblLaporan,
+                        daftar,
+                        total,
+                        jumlah,
+                        lblRiwayat,
+                        riwayat,
+                        btnUndo,
+                        btnRefresh,
+                        btnKembali
+                );
+
+        root.setPadding(
+                new Insets(15));
+
+        Scene scene =
+                new Scene(
+                        root,
+                        700,
+                        650);
+
+        stage.setScene(scene);
+        stage.show();
+    }
+}
